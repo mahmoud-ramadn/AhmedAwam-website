@@ -6,7 +6,7 @@ import * as z from "zod";
 
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { SiBehance, SiGithub, SiLinkedin, SiX } from "react-icons/si";
+import { SiBehance, SiLinkedin, SiX } from "react-icons/si";
 
 
 
