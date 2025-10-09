@@ -35,16 +35,6 @@ const experienceData: ExperienceData[] = [
     backgroundColor: "#065f46",
   },
   {
-    id: "cnc-designer",
-    title: "CNC Designer & Programmer",
-    company: "Precision Manufacturing Co.",
-    period: "2020 - 2021",
-    description:
-      "Designed and prepared CNC cutting files for signage and furniture production. Created detailed design layouts, optimized cutting paths, and ensured precision in final outputs.",
-    skills: ["AutoCAD", "ArtCam", "CorelDRAW", "CNC Programming", "G-Code", "3D Design"],
-    backgroundColor: "#374151",
-  },
-  {
     id: "open-source",
     title: "Creative Community Contributor",
     company: "Design Platforms & Projects",
