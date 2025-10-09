@@ -22,7 +22,7 @@ export default function Hero({ className }: Props) {
       <ProfileCard
         name=""
         title=""
-        handle="Mahmoud Ramadan"
+        handle="Ahmed Awam"
         status="Online"
         contactText="Contact Me"
         avatarUrl={AwamImag}
