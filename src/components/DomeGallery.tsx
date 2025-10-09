@@ -3,7 +3,7 @@ import { useGesture } from "@use-gesture/react"
 
 import { useCallback, useEffect, useMemo, useRef } from "react"
 
-type ImageItem = string | { src: string; alt?: string; website: string;   }
+type ImageItem = string | { src: string; alt?: string; website: string; }
 
 type DomeGalleryProps = {
   images?: ImageItem[]
@@ -76,8 +76,6 @@ function buildItems(pool: ImageItem[], seg: number): ItemDef[] {
     return coords.map((c) => ({ ...c, src: "", alt: "" }))
   }
   if (pool.length > totalSlots) {
-    // Using console.warn is acceptable for development warnings
-    // eslint-disable-next-line no-console
     console.warn(
       `[DomeGallery] Provided image count (${pool.length}) exceeds available tiles (${totalSlots}). Some images will not be shown.`
     )
@@ -91,6 +89,7 @@ function buildItems(pool: ImageItem[], seg: number): ItemDef[] {
       src: image.src || "",
       alt: image.alt || "",
       website: image.website || "",
+      sourceCode: image.sourceCode || "",
     }
   })
 
@@ -132,12 +131,16 @@ function createProjectButtons(website: string, sourceCode: string): HTMLElement 
   const buttonsContainer = document.createElement("div")
   buttonsContainer.className = "gallery-buttons"
   buttonsContainer.style.cssText = `
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
     display: flex;
     gap: 12px;
+    z-index: 1000;
     opacity: 1;
+    transform: translateY(0);
     transition: all 0.3s ease;
     pointer-events: auto;
-    z-index: 1000;
   `
 
   if (website) {
@@ -151,22 +154,21 @@ function createProjectButtons(website: string, sourceCode: string): HTMLElement 
       Live Demo
     `
     liveButton.style.cssText = `
-      display: flex; align-items: center; gap: 8px; padding: 12px 24px;
+      display: flex; align-items: center; gap: 8px; padding: 8px 16px;
       background: rgba(59, 130, 246, 0.9); color: white; border: none;
-      border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer;
-      transition: all 0.3s ease; backdrop-filter: blur(12px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      z-index: 1001;
+      border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: all 0.2s ease; backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     `
     liveButton.addEventListener("mouseenter", () => {
       liveButton.style.background = "rgba(59, 130, 246, 1)"
-      liveButton.style.transform = "translateY(-4px) scale(1.05)"
-      liveButton.style.boxShadow = "0 12px 32px rgba(0, 0, 0, 0.35)"
+      liveButton.style.transform = "translateY(-2px)"
+      liveButton.style.boxShadow = "0 6px 20px rgba(0, 0, 0, 0.25)"
     })
     liveButton.addEventListener("mouseleave", () => {
       liveButton.style.background = "rgba(59, 130, 246, 0.9)"
-      liveButton.style.transform = "translateY(0) scale(1)"
-      liveButton.style.boxShadow = "0 8px 24px rgba(0, 0, 0, 0.25)"
+      liveButton.style.transform = "translateY(0)"
+      liveButton.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.15)"
     })
     liveButton.addEventListener("click", (e) => {
       e.stopPropagation()
@@ -184,22 +186,21 @@ function createProjectButtons(website: string, sourceCode: string): HTMLElement 
       GitHub
     `
     sourceButton.style.cssText = `
-      display: flex; align-items: center; gap: 8px; padding: 12px 24px;
+      display: flex; align-items: center; gap: 8px; padding: 8px 16px;
       background: rgba(17, 24, 39, 0.9); color: white; border: none;
-      border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer;
-      transition: all 0.3s ease; backdrop-filter: blur(12px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      z-index: 1001;
+      border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: all 0.2s ease; backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     `
     sourceButton.addEventListener("mouseenter", () => {
       sourceButton.style.background = "rgba(17, 24, 39, 1)"
-      sourceButton.style.transform = "translateY(-4px) scale(1.05)"
-      sourceButton.style.boxShadow = "0 12px 32px rgba(0, 0, 0, 0.35)"
+      sourceButton.style.transform = "translateY(-2px)"
+      sourceButton.style.boxShadow = "0 6px 20px rgba(0, 0, 0, 0.25)"
     })
     sourceButton.addEventListener("mouseleave", () => {
       sourceButton.style.background = "rgba(17, 24, 39, 0.9)"
-      sourceButton.style.transform = "translateY(0) scale(1)"
-      sourceButton.style.boxShadow = "0 8px 24px rgba(0, 0, 0, 0.25)"
+      sourceButton.style.transform = "translateY(0)"
+      sourceButton.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.15)"
     })
     sourceButton.addEventListener("click", (e) => {
       e.stopPropagation()
@@ -567,7 +568,7 @@ export default function DomeGallery({
       const originalImg = overlay.querySelector("img")
       if (originalImg) {
         const img = originalImg.cloneNode() as HTMLImageElement
-        img.style.cssText = `max-width: 100%; max-height: 100%; object-fit: contain; border-radius: ${openedImageBorderRadius};`
+        img.style.cssText = "width: 100%; height: 100%; object-fit: cover;"
         animatingOverlay.appendChild(img)
       }
 
@@ -604,7 +605,7 @@ export default function DomeGallery({
 
           requestAnimationFrame(() => {
             parent.style.transition = ""
-            el.style.transition = "none"
+            el.style.transition = "opacity 300ms ease-out"
 
             requestAnimationFrame(() => {
               el.style.opacity = "1"
@@ -676,7 +677,7 @@ export default function DomeGallery({
     ;(el.style as any).zIndex = 0
     const overlay = document.createElement("div")
     overlay.className = "enlarge"
-    overlay.style.cssText = `position:absolute; left:${frameR.left - mainR.left}px; top:${frameR.top - mainR.top}px; width:${frameR.width}px; height:${frameR.height}px; opacity:0; z-index:30; will-change:transform,opacity; transform-origin:top left; transition:transform ${enlargeTransitionMs}ms ease, opacity ${enlargeTransitionMs}ms ease; border-radius:${openedImageBorderRadius}; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center;`
+    overlay.style.cssText = `position:absolute; left:${frameR.left - mainR.left}px; top:${frameR.top - mainR.top}px; width:${frameR.width}px; height:${frameR.height}px; opacity:0; z-index:30; will-change:transform,opacity; transform-origin:top left; transition:transform ${enlargeTransitionMs}ms ease, opacity ${enlargeTransitionMs}ms ease; border-radius:${openedImageBorderRadius}; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35);`
     const rawSrc = parent.dataset.src || (el.querySelector("img") as HTMLImageElement)?.src || ""
     const rawAlt = parent.dataset.alt || (el.querySelector("img") as HTMLImageElement)?.alt || ""
     const rawWebsite = parent.dataset.website || ""
@@ -685,24 +686,12 @@ export default function DomeGallery({
     const img = document.createElement("img")
     img.src = rawSrc
     img.alt = rawAlt
-    img.style.cssText = `max-width: 100%; max-height: 100%; object-fit: contain; filter:${grayscale ? "grayscale(1)" : "none"}; border-radius: ${openedImageBorderRadius};`
+    img.style.cssText = `width:100%; height:100%; object-fit:cover; filter:${grayscale ? "grayscale(1)" : "none"};`
     overlay.appendChild(img)
 
     // Add project buttons if links are available
     if (rawWebsite || rawSourceCode) {
       const buttons = createProjectButtons(rawWebsite, rawSourceCode)
-      // Position buttons in the middle of the image
-      buttons.style.cssText = `
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 1000;
-        display: flex;
-        gap: 12px;
-        opacity: 1;
-        pointer-events: auto;
-      `
       overlay.appendChild(buttons)
     }
     viewerRef.current!.appendChild(overlay)
@@ -809,32 +798,6 @@ export default function DomeGallery({
       position: absolute; inset: 10px; pointer-events: none;
     }
     
-    .viewer-frame {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-    
-    .enlarge {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .gallery-buttons {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      display: flex;
-      gap: 12px;
-      z-index: 1000;
-      opacity: 1;
-      pointer-events: auto;
-    }
-    
     @media (max-aspect-ratio: 1/1) {
       .viewer-frame { height: auto !important; width: 100% !important; }
     }
@@ -915,7 +878,7 @@ export default function DomeGallery({
                       src={it.src}
                       draggable={false}
                       alt={it.alt}
-                      className="w-full h-full object-contain pointer-events-none"
+                      className="w-full h-full object-cover pointer-events-none"
                       style={{
                         backfaceVisibility: "hidden",
                         filter: `var(--image-filter, ${grayscale ? "grayscale(1)" : "none"})`,
@@ -926,7 +889,7 @@ export default function DomeGallery({
               ))}
             </div>
           </div>
-          
+
           <div
             ref={viewerRef}
             className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center"
@@ -942,7 +905,7 @@ export default function DomeGallery({
             />
             <div
               ref={frameRef}
-              className="viewer-frame flex items-center justify-center"
+              className="viewer-frame h-full aspect-square flex"
               style={{
                 borderRadius: `var(--enlarge-radius, ${openedImageBorderRadius})`,
               }}

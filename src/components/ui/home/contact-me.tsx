@@ -93,7 +93,7 @@ const contactInfo: ContactInfo[] = [
     label: "Phone",
     value: "+20 100 326 2732",
     icon: <Phone className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />,
-    href: "tel:+201067958518",
+    href: "tel:+20 100 326 2732",
   },
   {
     label: "Location",

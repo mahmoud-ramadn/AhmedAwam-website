@@ -219,8 +219,8 @@ export default function Projects() {
           images={projectImages}
           segments={22}
           minRadius={400}
-          openedImageWidth="w-[1350px]!"
-          openedImageHeight="h-[1080px]!"
+          openedImageWidth="max-w-[500px]"
+          openedImageHeight="max-h-[500px]"
           openedImageBorderRadius="30px"
           overlayBlurColor="rgba(0,0,0,0.5)"
           grayscale={false}
