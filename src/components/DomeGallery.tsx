@@ -89,7 +89,6 @@ function buildItems(pool: ImageItem[], seg: number): ItemDef[] {
       src: image.src || "",
       alt: image.alt || "",
       website: image.website || "",
-      sourceCode: image.sourceCode || "",
     }
   })
 
