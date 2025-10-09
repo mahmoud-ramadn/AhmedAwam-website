@@ -251,6 +251,8 @@ export default function SplashCursor({
       gl.shaderSource(shader, shaderSource);
       gl.compileShader(shader);
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        // Using console.trace is acceptable for debugging shader issues
+        // eslint-disable-next-line no-console
         console.trace(gl.getShaderInfoLog(shader));
       }
       return shader;
@@ -264,6 +266,8 @@ export default function SplashCursor({
       gl.attachShader(program, fragmentShader);
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        // Using console.trace is acceptable for debugging program issues
+        // eslint-disable-next-line no-console
         console.trace(gl.getProgramInfoLog(program));
       }
       return program;

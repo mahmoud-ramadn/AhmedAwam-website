@@ -148,7 +148,7 @@ const TextTrail: React.FC<TextTrailProps> = ({
     let { w, h } = size();
 
     const renderer = new WebGLRenderer({ antialias: true });
-    renderer.setClearColor(new Color(backgroundColor as any), 1);
+    renderer.setClearColor(new Color(backgroundColor as string), 1);
     renderer.setPixelRatio(window.devicePixelRatio || 1);
     renderer.setSize(w, h);
     ref.current.appendChild(renderer.domElement);
@@ -306,9 +306,13 @@ const TextTrail: React.FC<TextTrailProps> = ({
     return () => {
       renderer.setAnimationLoop(null);
       clearInterval(timer);
-      ref.current?.removeEventListener('pointermove', onMove);
+      if (ref.current) {
+        ref.current.removeEventListener('pointermove', onMove);
+      }
       ro.disconnect();
-      ref.current?.removeChild(renderer.domElement);
+      if (ref.current && renderer.domElement) {
+        ref.current.removeChild(renderer.domElement);
+      }
       renderer.dispose();
       rt0.dispose();
       rt1.dispose();

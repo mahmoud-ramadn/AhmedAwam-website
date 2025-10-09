@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, ArrowUpRight, CheckCircle, Download, Heart, Mail, MapPin, MessageSquare, Phone, Send, Sparkles, User } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle, Heart, Mail, MapPin, MessageSquare, Phone, Send, Sparkles, User } from "lucide-react";
 import * as z from "zod";
 
 
@@ -165,11 +165,11 @@ export default function EnhancedContactUI() {
               <div className="relative group">
                 <div className="relative bg-gradient-to-br from-gray-900/90 via-gray-800/50 to-gray-900/90 backdrop-blur-2xl border border-gray-700/50 rounded-xl sm:rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 hover:border-gray-600/60 transition-all duration-500 hover:transform hover:scale-[1.02]">
                   <div className="flex items-center gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6 md:mb-8 lg:mb-10">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                       <Mail className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
                     </div>
                     <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold leading-tight">
-                      <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                      <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                         Contact Info
                       </span>
                     </h3>
@@ -179,9 +179,9 @@ export default function EnhancedContactUI() {
                     {contactInfo.map((info, index) => (
                       <div key={index} className="flex items-center space-x-3 sm:space-x-4 md:space-x-6 group/item">
                         <div className="relative flex-shrink-0">
-                          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-lg sm:rounded-xl md:rounded-2xl blur-md group-hover/item:blur-lg transition-all duration-300"></div>
-                          <div className="relative p-2 sm:p-3 md:p-4 lg:p-5 rounded-lg sm:rounded-xl md:rounded-2xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-500/20 group-hover/item:border-blue-400/40 group-hover/item:bg-blue-500/20 transition-all duration-300 group-hover/item:scale-110">
-                            <div className="text-blue-400 group-hover/item:text-blue-300 transition-colors duration-300">
+                          <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg sm:rounded-xl md:rounded-2xl blur-md group-hover/item:blur-lg transition-all duration-300"></div>
+                          <div className="relative p-2 sm:p-3 md:p-4 lg:p-5 rounded-lg sm:rounded-xl md:rounded-2xl bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-purple-500/20 group-hover/item:border-purple-400/40 group-hover/item:bg-purple-500/20 transition-all duration-300 group-hover/item:scale-110">
+                            <div className="text-purple-400 group-hover/item:text-purple-300 transition-colors duration-300">
                               {info.icon}
                             </div>
                           </div>
@@ -193,7 +193,7 @@ export default function EnhancedContactUI() {
                           {info.href ? (
                             <a
                               href={info.href}
-                              className="text-white hover:text-blue-400 transition-colors font-semibold text-sm sm:text-base lg:text-lg flex items-center gap-1 sm:gap-2 group/link break-all"
+                              className="text-white hover:text-purple-400 transition-colors font-semibold text-sm sm:text-base lg:text-lg flex items-center gap-1 sm:gap-2 group/link break-all"
                             >
                               <span className="truncate">{info.value}</span>
                               <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 opacity-0 group-hover/link:opacity-100 transition-all duration-300 transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 flex-shrink-0" />
@@ -207,32 +207,7 @@ export default function EnhancedContactUI() {
                       </div>
                     ))}
 
-                    {/* CV Download Button */}
-                    <div className="pt-2 sm:pt-4 md:pt-6">
-                      <a
-                        href="/Mahmoud Ramadan -dev-cv.pdf"
-                        download="Mahmoud_Ramadan_CV.pdf"
-                        className="group/cv flex items-center justify-center w-full p-3 sm:p-4 md:p-5 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 hover:from-emerald-500/20 hover:to-teal-500/20 border border-emerald-500/30 hover:border-emerald-400/50 rounded-lg sm:rounded-xl md:rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-emerald-500/25"
-                      >
-                        <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
-                          <div className="relative">
-                            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-lg sm:rounded-xl blur-md group-hover/cv:blur-lg transition-all duration-300"></div>
-                            <div className="relative p-2 sm:p-3 md:p-4 rounded-lg sm:rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 group-hover/cv:border-emerald-400/50 group-hover/cv:bg-emerald-500/30 transition-all duration-300 group-hover/cv:scale-110">
-                              <Download className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-emerald-400 group-hover/cv:text-emerald-300 transition-colors duration-300" />
-                            </div>
-                          </div>
-                          <div className="text-center sm:text-left">
-                            <h4 className="font-bold text-sm sm:text-base md:text-lg text-white group-hover/cv:text-emerald-300 transition-colors duration-300">
-                              Download CV
-                            </h4>
-                            <p className="text-xs sm:text-sm text-gray-400 group-hover/cv:text-gray-300 transition-colors duration-300">
-                              Get my resume in PDF format
-                            </p>
-                          </div>
-                          <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-emerald-400 opacity-0 group-hover/cv:opacity-100 transition-all duration-300 transform group-hover/cv:translate-x-1 group-hover/cv:-translate-y-1 ml-auto" />
-                        </div>
-                      </a>
-                    </div>
+        
                   </div>
                 </div>
               </div>
@@ -271,6 +246,23 @@ export default function EnhancedContactUI() {
                         </span>
                       </a>
                     ))}
+                  </div>
+                  
+                  {/* Mobile CTA for Graphic Designer */}
+                  <div className="mt-6 pt-4 border-t border-gray-700/50">
+                    <p className="text-gray-300 text-sm text-center mb-4">
+                      Passionate graphic designer ready to bring your vision to life
+                    </p>
+                    <div className="flex justify-center gap-2">
+                      <a
+                        href="mailto:ahmedawam97@gmail.com"
+                        className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white text-sm font-semibold rounded-lg transition-all duration-300 hover:scale-105"
+                      >
+                        <Mail className="w-4 h-4 mr-1" />
+                        Email Me
+                      </a>
+                      
+                    </div>
                   </div>
                 </div>
               </div>
@@ -442,7 +434,7 @@ export default function EnhancedContactUI() {
                           social.hoverColor
                         )}
                       >
-                        <div className="absolute inset-0 bg-gradient-to-br from-gray-600/10 to-gray-800/10 rounded-2xl opacity-0 group-hover/social:opacity-100 transition-all duration-500"></div>
+                        <div className="absolute inset-0 bg-gradient-to-br from-gray-600/10 to-gray-800/10 rounded-2xl opacity-0 group-hover/social:opacity-100 transition-all duration-550"></div>
 
                         <div className="relative mb-4 transition-all duration-500 group-hover/social:scale-125 group-hover/social:rotate-12">
                           {social.icon}
@@ -457,28 +449,30 @@ export default function EnhancedContactUI() {
                   </div>
 
                   {/* CTA Section */}
-                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 border border-blue-500/20 p-8">
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5 opacity-50"></div>
+                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-orange-500/10 border border-purple-500/20 p-8">
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-pink-500/5 opacity-50"></div>
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500 rounded-full filter blur-3xl opacity-20"></div>
+                    <div className="absolute bottom-0 left-0 w-40 h-40 bg-pink-500 rounded-full filter blur-3xl opacity-20"></div>
 
                     <div className="relative">
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center">
                           <Sparkles className="w-4 h-4 text-white" />
                         </div>
-                        <h4 className="text-xl font-bold text-white">Let's Work Together</h4>
+                        <h4 className="text-xl font-bold text-white">Let's Create Together</h4>
                       </div>
 
                       <p className="text-gray-300 leading-relaxed mb-6">
-                        I'm always excited to collaborate on innovative projects and explore new opportunities. Whether
-                        you have a specific vision or need guidance, let's connect and create something extraordinary!
+                        As a passionate graphic designer, I bring ideas to life through visual storytelling. 
+                        Let's collaborate on your next branding project, digital design, or creative campaign.
                       </p>
 
                       <div className="flex flex-wrap gap-3 mb-6">
-                        {["Web Development", "Mobile Apps", "UI/UX Design", "Consulting", "E-commerce"].map(
+                        {["Branding", "Logo Design", "UI/UX", "Illustration", "Print Design", "Motion Graphics"].map(
                           (skill, index) => (
                             <span
                               key={skill}
-                              className="px-4 py-2 text-xs font-semibold bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-300 rounded-full border border-blue-500/30 hover:border-blue-400/50 hover:bg-blue-500/30 transition-all duration-300 cursor-default"
+                              className="px-4 py-2 text-xs font-semibold bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-300 rounded-full border border-purple-500/30 hover:border-purple-400/50 hover:bg-purple-500/30 transition-all duration-300 cursor-default"
                               style={{ animationDelay: `${index * 100}ms` }}
                             >
                               {skill}
@@ -489,20 +483,13 @@ export default function EnhancedContactUI() {
 
                       <div className="flex flex-wrap gap-4">
                         <a
-                          href="mailto:mahmoudramdan2000135@gmail.com"
-                          className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25 group/cta"
+                          href="mailto:ahmedawam97@gmail.com"
+                          className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25 group/cta"
                         >
                           <Mail className="w-5 h-5 mr-2 group-hover/cta:animate-bounce" />
                           Start a Project
                         </a>
-                        <a
-                          href="/Mahmoud Ramadan -dev-cv.pdf"
-                          download="Mahmoud_Ramadan_CV.pdf"
-                          className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-emerald-500/25 group/download"
-                        >
-                          <Download className="w-5 h-5 mr-2 group-hover/download:animate-bounce" />
-                          Download CV
-                        </a>
+                       
                         <a
                           href="#"
                           className="inline-flex items-center px-6 py-3 border border-gray-600 hover:border-gray-400 text-white font-semibold rounded-xl transition-all duration-300 hover:bg-gray-800/50 hover:scale-105"

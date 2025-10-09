@@ -1,22 +1,18 @@
 // Import additional icons for TanStack representation
-import { Film, Grid3x3, Image, Layout, Palette, Pen, Sparkles, Type } from "lucide-react"
+import { Grid3x3, Image,  Palette, Pen, Sparkles, Type } from "lucide-react"
 
 import {
-  SiAdobeaftereffects,
   SiAdobeillustrator,
   SiAdobeindesign,
   SiAdobelightroom,
   SiAdobephotoshop,
   SiAdobepremierepro,
-  SiAdobexd,
   SiBehance,
-  SiBlender,
   SiCanva,
   SiCoreldraw,
   SiDribbble,
   SiFigma,
-  SiFramer,
-  SiInvision,
+
   SiNotion,
   SiSketch,
   SiSlack,
@@ -43,16 +39,8 @@ const techLogos = [
     title: "InDesign",
     href: "https://www.adobe.com/products/indesign.html",
   },
-  {
-    node: <SiAdobexd className="text-[#FF61F6]" />,
-    title: "Adobe XD",
-    href: "https://www.adobe.com/products/xd.html",
-  },
-  {
-    node: <SiAdobeaftereffects className="text-[#9999FF]" />,
-    title: "After Effects",
-    href: "https://www.adobe.com/products/aftereffects.html",
-  },
+
+
   {
     node: <SiAdobepremierepro className="text-[#9999FF]" />,
     title: "Premiere Pro",
@@ -74,27 +62,15 @@ const techLogos = [
     title: "Sketch",
     href: "https://www.sketch.com",
   },
-  {
-    node: <SiInvision className="text-[#FF3366]" />,
-    title: "InVision",
-    href: "https://www.invisionapp.com",
-  },
-  {
-    node: <SiFramer className="text-[#0055FF]" />,
-    title: "Framer",
-    href: "https://www.framer.com",
-  },
+
+
 
   {
     node: <SiCanva className="text-[#00C4CC]" />,
     title: "Canva",
     href: "https://www.canva.com",
   },
-  {
-    node: <SiBlender className="text-[#F5792A]" />,
-    title: "Blender",
-    href: "https://www.blender.org",
-  },
+
   {
     node: <SiCoreldraw className="text-[#00A900]" />,
     title: "CorelDRAW",
@@ -111,11 +87,7 @@ const techLogos = [
     title: "Typography",
     href: "#",
   },
-  {
-    node: <Layout className="text-[#95E1D3]" />,
-    title: "Layout Design",
-    href: "#",
-  },
+ 
   {
     node: <Pen className="text-[#FFE66D]" />,
     title: "Illustration",
@@ -126,11 +98,7 @@ const techLogos = [
     title: "Image Editing",
     href: "#",
   },
-  {
-    node: <Film className="text-[#FF8B94]" />,
-    title: "Motion Graphics",
-    href: "#",
-  },
+
   {
     node: <Grid3x3 className="text-[#C7CEEA]" />,
     title: "Grid Systems",

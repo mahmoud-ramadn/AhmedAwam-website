@@ -228,7 +228,11 @@ const ProfileCardComponent: React.FC<ProfileCardProps> = ({
               window.addEventListener('deviceorientation', deviceOrientationHandler);
             }
           })
-          .catch((err: any) => console.error(err));
+          .catch((err: any) => {
+            // Using console.error is acceptable for error logging
+            // eslint-disable-next-line no-console
+            console.error(err);
+          });
       } else {
         window.addEventListener('deviceorientation', deviceOrientationHandler);
       }

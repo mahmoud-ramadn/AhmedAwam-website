@@ -10,11 +10,30 @@ import hotchooclic from "@/assets/images/project/hotchooclet.png";
 import Tawsela from "@/assets/images/project/tawsela.png";
 import leoRard from "@/assets/images/project/leor.png";
 import NeXt from "@/assets/images/project/sofa.png";
-
-
-
 import UITitle from "../ui-title";
 import DomeGallery from "@/components/DomeGallery";
+import enbthath from "@/assets/images/project/en1.png"
+import enbthathtwo from "@/assets/images/project/en2.png"
+import enbthaththree from "@/assets/images/project/en3.png"
+import enbthathfour  from "@/assets/images/project/en4.png"
+
+import deg from "@/assets/images/project/deg1.png"
+import degtwo from "@/assets/images/project/deg2.png"
+import degthree from "@/assets/images/project/deg3.png"
+import degfour from "@/assets/images/project/deg4.png"
+import degfive from "@/assets/images/project/deg5.png"
+import degsix from "@/assets/images/project/deg6.png"
+import degseven from "@/assets/images/project/deg7.png"
+import degeight from "@/assets/images/project/deg8.png"
+import degnine from "@/assets/images/project/deg9.png"
+import wat from "@/assets/images/project/wat1.png"
+import watwwo from "@/assets/images/project/wat2.png"
+import watthree from "@/assets/images/project/wat3.png"
+import watfour from "@/assets/images/project/wat4.png"
+import watfive from "@/assets/images/project/wat5.png"
+import watsix from "@/assets/images/project/wat6.png"
+import watseven from "@/assets/images/project/wat7.png"
+
 
 
 
@@ -81,6 +100,114 @@ const projectImages = [
     alt: "Dashboard Analytics",
     website: "https://www.behance.net/gallery/212995811/Market-campaign",
   },
+  {
+    src: enbthath,
+    alt: "Dashboard Analytics",
+    website: "",
+  },
+  {
+    src: enbthathtwo,
+    alt: "Dashboard Analytics",
+    website: "",
+  },
+  {
+    src: enbthaththree,
+    alt: "Dashboard Analytics",
+    website: "",
+  },
+  {
+    src: enbthathfour,
+    alt: "Dashboard Analytics",
+    website: "",
+  },
+  {
+    src: deg,
+    alt: "Dashboard Analytics",
+    website: "",
+  },
+  {
+    src: degtwo,
+    alt: "Dashboard Analytics",
+    website: "",
+  },
+  {
+    src: degthree,
+    alt: "Dashboard Analytics",
+    website: "",
+  },
+    {
+      src: degfour,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: degfive,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: degsix,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    
+    {
+      src: degseven,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: degeight,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: degnine,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+
+    {
+      src: wat,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: watwwo,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: watthree,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+  
+    {
+      src: watfour,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: watfive,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: watsix,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    
+    {
+      src: watseven,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+
+
+
+
 ]
 
 export default function Projects() {
@@ -92,8 +219,8 @@ export default function Projects() {
           images={projectImages}
           segments={22}
           minRadius={400}
-          openedImageWidth="max-w-[500px]"
-          openedImageHeight=" max-h-[500px]"
+          openedImageWidth="w-[1350px]!"
+          openedImageHeight="h-[1080px]!"
           openedImageBorderRadius="30px"
           overlayBlurColor="rgba(0,0,0,0.5)"
           grayscale={false}
