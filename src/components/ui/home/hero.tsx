@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils"
 
-import AwamImag from "@/assets/images/user.png"
+import AwamImag from "@/assets/images/user.webp"
 import ProfileCard from "@/components/ProfileCard"
 
 type Props = {

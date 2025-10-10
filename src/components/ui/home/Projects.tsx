@@ -3,7 +3,7 @@ import honey from "@/assets/images/project/hony.png";
 import Delivery from "@/assets/images/project/Reto.png";
 import Diatatan from "@/assets/images/project/Ebtsam.png";
 import Restrant from "@/assets/images/project/star.png";
-import Restranttwo from "@/assets/images/project/barabr.png";
+import Restranttwo from "@/assets/images/project/barabr.webp";
 import OnFire from "@/assets/images/project/onfire.png";
 import car from "@/assets/images/project/innova.png";
 import hotchooclic from "@/assets/images/project/hotchooclet.png";
@@ -26,39 +26,39 @@ import degsix from "@/assets/images/project/deg6.png"
 import degseven from "@/assets/images/project/deg7.png"
 import degeight from "@/assets/images/project/deg8.png"
 import degnine from "@/assets/images/project/deg9.png"
-import wat from "@/assets/images/project/wat1.png"
-import watwwo from "@/assets/images/project/wat2.png"
-import watthree from "@/assets/images/project/wat3.png"
-import watfour from "@/assets/images/project/wat4.png"
-import watfive from "@/assets/images/project/wat5.png"
-import watsix from "@/assets/images/project/wat6.png"
-import watseven from "@/assets/images/project/wat7.png"
+import wat from "@/assets/images/project/wat1.webp"
+import watwwo from "@/assets/images/project/wat2.webp"
+import watthree from "@/assets/images/project/wat3.webp"
+import watfour from "@/assets/images/project/wat4.webp"
+import watfive from "@/assets/images/project/wat5.webp"
+import watsix from "@/assets/images/project/wat6.webp"
+import watseven from "@/assets/images/project/wat7.webp"
 import fot from "@/assets/images/project/fot1.jpg"
 import fot2 from "@/assets/images/project/fot2.jpg"
 import fot3 from "@/assets/images/project/fot3.jpg"
-import cl from "@/assets/images/project/cl1.png"
-import cl2 from "@/assets/images/project/cl2.png"
-import cl3 from "@/assets/images/project/cl3.png"
-import cl4 from "@/assets/images/project/cl4.png"
-import cl5 from "@/assets/images/project/cl5.png"
-import cl6 from "@/assets/images/project/cl6.png"
-import cl7 from "@/assets/images/project/cl7.png"
-import cl8 from "@/assets/images/project/cl8.png"
-import ab1 from '@/assets/images/project/ab1 (1).png'
-import ab2 from '@/assets/images/project/ab1 (2).png'
-import ab3 from '@/assets/images/project/ab1 (3).png'
-import ab4 from '@/assets/images/project/ab1 (4).png'
-import ab5 from '@/assets/images/project/ab1 (5).png'
-import ab6 from '@/assets/images/project/ab1 (6).png'
-import ab7 from '@/assets/images/project/ab1 (7).png'
-import ab8 from '@/assets/images/project/ab1 (8).png'
-import ab9 from '@/assets/images/project/ab1 (9).png'
-import ab10 from '@/assets/images/project/ab1 (10).png'
-import tc1 from "@/assets/images/project/tc1.png"
-import tc2 from "@/assets/images/project/tc2.png"
-import tc3 from "@/assets/images/project/tc3.png"
-import tc4 from "@/assets/images/project/tc4.png"
-import tc5 from "@/assets/images/project/tc5.png"
+import cl from "@/assets/images/project/cl1.webp"
+import cl2 from "@/assets/images/project/cl2.webp"
+import cl3 from "@/assets/images/project/cl3.webp"
+import cl4 from "@/assets/images/project/cl4.webp"
+import cl5 from "@/assets/images/project/cl5.webp"
+import cl6 from "@/assets/images/project/cl6.webp"
+import cl7 from "@/assets/images/project/cl7.webp"
+import cl8 from "@/assets/images/project/cl8.webp"
+import ab1 from '@/assets/images/project/ab1 (1).webp'
+import ab2 from '@/assets/images/project/ab1 (2).webp'
+import ab3 from '@/assets/images/project/ab1 (3).webp'
+import ab4 from '@/assets/images/project/ab1 (4).webp'
+import ab5 from '@/assets/images/project/ab1 (5).webp'
+import ab6 from '@/assets/images/project/ab1 (6).webp'
+import ab7 from '@/assets/images/project/ab1 (7).webp'
+import ab8 from '@/assets/images/project/ab1 (8).webp'
+import ab9 from '@/assets/images/project/ab1 (9).webp'
+import ab10 from '@/assets/images/project/ab1 (10).webp'
+import tc1 from "@/assets/images/project/tc1.webp"
+import tc2 from "@/assets/images/project/tc2.webp"
+import tc3 from "@/assets/images/project/tc3.webp"
+import tc4 from "@/assets/images/project/tc4.webp"
+import tc5 from "@/assets/images/project/tc5.webp"
 
 
 
