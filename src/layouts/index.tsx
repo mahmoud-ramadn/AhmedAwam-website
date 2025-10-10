@@ -1,12 +1,12 @@
 import { Outlet } from "react-router"
 
-// import LightRays from "@/components/LightRays"
+import LightRays from "@/components/LightRays"
 import SplashCursor from "@/components/SplashCursor"
 
 export default function DefaultLayout() {
   return (
     <main className=" overflow-hidden bg-slate-950 relative  md:pt-[200px]  ">
-      {/* <div style={{ width: "100vw" }} className=" md:absolute md:left-1/2 md:h-1/3  md:-translate-x-1/2  top-0">
+      <div style={{ width: "100vw" }} className=" md:absolute md:left-1/2 md:h-1/3  md:-translate-x-1/2  top-0">
         <LightRays
           raysOrigin="top-center"
           raysColor="#00ffff"
@@ -19,7 +19,7 @@ export default function DefaultLayout() {
           distortion={0.05}
           className="custom-rays "
         />
-      </div> */}
+      </div>
       <SplashCursor />
       <main className=" container mx-auto px-4   ">
         <Outlet />
