@@ -1,5 +1,4 @@
 // Import additional icons for TanStack representation
-import { Grid3x3, Image,  Palette, Pen, Sparkles, Type } from "lucide-react"
 
 import {
   SiAdobeillustrator,
@@ -76,40 +75,6 @@ const techLogos = [
     title: "CorelDRAW",
     href: "https://www.coreldraw.com",
   },
-
-  {
-    node: <Palette className="text-[#FF6B9D]" />,
-    title: "Color Theory",
-    href: "#",
-  },
-  {
-    node: <Type className="text-[#4ECDC4]" />,
-    title: "Typography",
-    href: "#",
-  },
- 
-  {
-    node: <Pen className="text-[#FFE66D]" />,
-    title: "Illustration",
-    href: "#",
-  },
-  {
-    node: <Image className="text-[#A8E6CF]" />,
-    title: "Image Editing",
-    href: "#",
-  },
-
-  {
-    node: <Grid3x3 className="text-[#C7CEEA]" />,
-    title: "Grid Systems",
-    href: "#",
-  },
-  {
-    node: <Sparkles className="text-[#FFDAC1]" />,
-    title: "Branding",
-    href: "#",
-  },
-
   {
     node: <SiBehance className="text-[#1769FF]" />,
     title: "Behance",

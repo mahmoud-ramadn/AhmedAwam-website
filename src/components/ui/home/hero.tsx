@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils"
 
-import AwamImag from "@/assets/images/awam.jpg"
+import AwamImag from "@/assets/images/user.png"
 import ProfileCard from "@/components/ProfileCard"
 
 type Props = {
@@ -28,6 +28,7 @@ export default function Hero({ className }: Props) {
         avatarUrl={AwamImag}
         showUserInfo={true}
         enableTilt={true}
+        showBehindGradient={true}
         enableMobileTilt={false}
         onContactClick={handleContactClick}
       />
