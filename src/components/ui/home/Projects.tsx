@@ -33,6 +33,33 @@ import watfour from "@/assets/images/project/wat4.png"
 import watfive from "@/assets/images/project/wat5.png"
 import watsix from "@/assets/images/project/wat6.png"
 import watseven from "@/assets/images/project/wat7.png"
+import fot from "@/assets/images/project/fot1.jpg"
+import fot2 from "@/assets/images/project/fot2.jpg"
+import fot3 from "@/assets/images/project/fot3.jpg"
+import cl from "@/assets/images/project/cl1.png"
+import cl2 from "@/assets/images/project/cl2.png"
+import cl3 from "@/assets/images/project/cl3.png"
+import cl4 from "@/assets/images/project/cl4.png"
+import cl5 from "@/assets/images/project/cl5.png"
+import cl6 from "@/assets/images/project/cl6.png"
+import cl7 from "@/assets/images/project/cl7.png"
+import cl8 from "@/assets/images/project/cl8.png"
+import ab1 from '@/assets/images/project/ab1 (1).png'
+import ab2 from '@/assets/images/project/ab1 (2).png'
+import ab3 from '@/assets/images/project/ab1 (3).png'
+import ab4 from '@/assets/images/project/ab1 (4).png'
+import ab5 from '@/assets/images/project/ab1 (5).png'
+import ab6 from '@/assets/images/project/ab1 (6).png'
+import ab7 from '@/assets/images/project/ab1 (7).png'
+import ab8 from '@/assets/images/project/ab1 (8).png'
+import ab9 from '@/assets/images/project/ab1 (9).png'
+import ab10 from '@/assets/images/project/ab1 (10).png'
+import tc1 from "@/assets/images/project/tc1.png"
+import tc2 from "@/assets/images/project/tc2.png"
+import tc3 from "@/assets/images/project/tc3.png"
+import tc4 from "@/assets/images/project/tc4.png"
+import tc5 from "@/assets/images/project/tc5.png"
+
 
 
 
@@ -204,6 +231,141 @@ const projectImages = [
       alt: "Dashboard Analytics",
       website: "",
     },
+    {
+      src: fot,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: fot2,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: fot3,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: cl,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: cl2,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: cl3,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: cl4,
+      alt: "Dashboard Analytics",
+      website: "",
+    }
+    ,
+    {
+      src: cl5,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: cl6,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: cl7,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: cl8,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: ab1,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: ab2,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: ab3,
+      alt: "Dashboard Analytics",
+      website: "",
+    }
+    ,
+    {
+      src: ab4,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: ab5,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: ab6,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: ab7,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: ab8,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: ab9,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: ab10,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: tc1,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: tc2,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: tc3,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: tc4,
+      alt: "Dashboard Analytics",
+      website: "",
+    },
+    {
+      src: tc5,
+      alt:"Dashboard Analytics",
+      website: "",
+    }
+    
+
+
 
 
 
@@ -218,9 +380,9 @@ export default function Projects() {
         <DomeGallery
           images={projectImages}
           segments={22}
-          minRadius={400}
-          openedImageWidth="max-w-[500px]"
-          openedImageHeight="max-h-[500px]"
+           minRadius={400}
+          openedImageWidth="max-w-[700px]"
+          openedImageHeight="max-h-[700px]"
           openedImageBorderRadius="30px"
           overlayBlurColor="rgba(0,0,0,0.5)"
           grayscale={false}

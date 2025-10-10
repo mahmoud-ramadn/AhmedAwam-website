@@ -29,7 +29,6 @@ type ItemDef = {
   src: string
   alt: string
   website?: string
-  sourceCode?: string
   x: number
   y: number
   sizeX: number
@@ -126,21 +125,74 @@ function computeItemBaseRotation(offsetX: number, offsetY: number, sizeX: number
 }
 
 // Create interactive buttons for project links
-function createProjectButtons(website: string, sourceCode: string): HTMLElement {
+function createProjectButtons(website: string): HTMLElement {
   const buttonsContainer = document.createElement("div")
   buttonsContainer.className = "gallery-buttons"
   buttonsContainer.style.cssText = `
     position: absolute;
-    bottom: 20px;
-    right: 20px;
+    top: 10px;
+    right: 10px;
     display: flex;
-    gap: 12px;
+    gap: 8px;
     z-index: 1000;
     opacity: 1;
     transform: translateY(0);
     transition: all 0.3s ease;
     pointer-events: auto;
   `
+  
+ 
+  // Adjust button position for mobile
+  const adjustButtonPosition = () => {
+    if (window.innerWidth <= 768) {
+      buttonsContainer.style.top = "195px";
+      buttonsContainer.style.right = "25px";
+      buttonsContainer.style.gap = "6px";
+    } else {
+      buttonsContainer.style.top = "10px";
+      buttonsContainer.style.right = "10px";
+      buttonsContainer.style.gap = "8px";
+    }
+  };
+  
+  // Call on initial load
+  adjustButtonPosition();
+
+  // Add responsive styles for the button itself
+  const addResponsiveButtonStyles = () => {
+    const style = document.createElement('style');
+    style.textContent = `
+      @media (max-width: 768px) {
+        .gallery-buttons button {
+          padding: 6px 12px !important;
+          font-size: 12px !important;
+          border-radius: 6px !important;
+        }
+        
+        .gallery-buttons button svg {
+          width: 14px !important;
+          height: 14px !important;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .gallery-buttons button {
+          padding: 4px 8px !important;
+          font-size: 11px !important;
+          border-radius: 4px !important;
+        }
+        
+        .gallery-buttons button svg {
+          width: 12px !important;
+          height: 12px !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  };
+  
+  // Apply responsive styles
+  addResponsiveButtonStyles();
 
   if (website) {
     const liveButton = document.createElement("button")
@@ -150,7 +202,7 @@ function createProjectButtons(website: string, sourceCode: string): HTMLElement 
         <polyline points="15,3 21,3 21,9"/>
         <line x1="10" y1="14" x2="21" y2="3"/>
       </svg>
-      Live Demo
+      <span>preview</span>
     `
     liveButton.style.cssText = `
       display: flex; align-items: center; gap: 8px; padding: 8px 16px;
@@ -159,6 +211,36 @@ function createProjectButtons(website: string, sourceCode: string): HTMLElement 
       transition: all 0.2s ease; backdrop-filter: blur(8px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     `
+    
+    // Make button responsive
+    const adjustButtonStyles = () => {
+      if (window.innerWidth <= 480) {
+        // Small mobile screens
+        liveButton.style.padding = "4px 8px";
+        liveButton.style.fontSize = "11px";
+        liveButton.style.borderRadius = "4px";
+        liveButton.querySelector("svg")!.setAttribute("width", "12");
+        liveButton.querySelector("svg")!.setAttribute("height", "12");
+      } else if (window.innerWidth <= 768) {
+        // Larger mobile screens
+        liveButton.style.padding = "6px 12px";
+        liveButton.style.fontSize = "12px";
+        liveButton.style.borderRadius = "6px";
+        liveButton.querySelector("svg")!.setAttribute("width", "14");
+        liveButton.querySelector("svg")!.setAttribute("height", "14");
+      } else {
+        // Desktop
+        liveButton.style.padding = "8px 16px";
+        liveButton.style.fontSize = "14px";
+        liveButton.style.borderRadius = "8px";
+        liveButton.querySelector("svg")!.setAttribute("width", "16");
+        liveButton.querySelector("svg")!.setAttribute("height", "16");
+      }
+    };
+    
+    // Apply initial styles
+    adjustButtonStyles();
+    
     liveButton.addEventListener("mouseenter", () => {
       liveButton.style.background = "rgba(59, 130, 246, 1)"
       liveButton.style.transform = "translateY(-2px)"
@@ -176,37 +258,63 @@ function createProjectButtons(website: string, sourceCode: string): HTMLElement 
     buttonsContainer.appendChild(liveButton)
   }
 
-  if (sourceCode) {
-    const sourceButton = document.createElement("button")
-    sourceButton.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-      </svg>
-      GitHub
-    `
-    sourceButton.style.cssText = `
-      display: flex; align-items: center; gap: 8px; padding: 8px 16px;
-      background: rgba(17, 24, 39, 0.9); color: white; border: none;
-      border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;
-      transition: all 0.2s ease; backdrop-filter: blur(8px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    `
-    sourceButton.addEventListener("mouseenter", () => {
-      sourceButton.style.background = "rgba(17, 24, 39, 1)"
-      sourceButton.style.transform = "translateY(-2px)"
-      sourceButton.style.boxShadow = "0 6px 20px rgba(0, 0, 0, 0.25)"
-    })
-    sourceButton.addEventListener("mouseleave", () => {
-      sourceButton.style.background = "rgba(17, 24, 39, 0.9)"
-      sourceButton.style.transform = "translateY(0)"
-      sourceButton.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.15)"
-    })
-    sourceButton.addEventListener("click", (e) => {
-      e.stopPropagation()
-      window.open(sourceCode, "_blank", "noopener,noreferrer")
-    })
-    buttonsContainer.appendChild(sourceButton)
-  }
+  // Add global resize listener for responsive adjustments
+  let resizeTimeout: NodeJS.Timeout;
+  const handleResize = () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      // Adjust button container position
+      if (window.innerWidth <= 768) {
+        buttonsContainer.style.top = "195px";
+        buttonsContainer.style.right = "25px";
+        buttonsContainer.style.gap = "6px";
+      } else {
+         buttonsContainer.style.top = "195px";
+        buttonsContainer.style.right = "25px";
+        buttonsContainer.style.gap = "8px";
+      }
+      
+      // Adjust button styles
+      const button = buttonsContainer.querySelector("button");
+      if (button) {
+        if (window.innerWidth <= 480) {
+          // Small mobile screens
+          button.style.padding = "4px 8px";
+          button.style.fontSize = "11px";
+          button.style.borderRadius = "4px";
+          const svg = button.querySelector("svg");
+          if (svg) {
+            svg.setAttribute("width", "12");
+            svg.setAttribute("height", "12");
+          }
+        } else if (window.innerWidth <= 768) {
+          // Larger mobile screens
+          button.style.padding = "6px 12px";
+          button.style.fontSize = "12px";
+          button.style.borderRadius = "6px";
+          const svg = button.querySelector("svg");
+          if (svg) {
+            svg.setAttribute("width", "14");
+            svg.setAttribute("height", "14");
+          }
+        } else {
+          // Desktop
+          button.style.padding = "8px 16px";
+          button.style.fontSize = "14px";
+          button.style.borderRadius = "8px";
+          const svg = button.querySelector("svg");
+          if (svg) {
+            svg.setAttribute("width", "16");
+            svg.setAttribute("height", "16");
+          }
+        }
+      }
+    }, 100);
+  };
+  
+  window.addEventListener("resize", handleResize);
+  
+  // Clean up event listener when overlay is removed
 
   return buttonsContainer
 }
@@ -225,7 +333,7 @@ export default function DomeGallery({
   segments = DEFAULTS.segments,
   dragDampening = 2,
   openedImageWidth = "400px",
-  openedImageHeight = "400px",
+  openedImageHeight = "500px",
   imageBorderRadius = "30px",
   openedImageBorderRadius = "30px",
   grayscale = true,
@@ -328,24 +436,43 @@ export default function DomeGallery({
         const frameR = frameRef.current.getBoundingClientRect()
         const mainR = mainRef.current.getBoundingClientRect()
 
-        const hasCustomSize = openedImageWidth && openedImageHeight
-        if (hasCustomSize) {
-          const tempDiv = document.createElement("div")
-          tempDiv.style.cssText = `position: absolute; width: ${openedImageWidth}; height: ${openedImageHeight}; visibility: hidden;`
-          document.body.appendChild(tempDiv)
-          const tempRect = tempDiv.getBoundingClientRect()
-          document.body.removeChild(tempDiv)
-
-          const centeredLeft = frameR.left - mainR.left + (frameR.width - tempRect.width) / 2
-          const centeredTop = frameR.top - mainR.top + (frameR.height - tempRect.height) / 2
-
-          enlargedOverlay.style.left = `${centeredLeft}px`
-          enlargedOverlay.style.top = `${centeredTop}px`
+        // Check if we're on mobile to set the appropriate size
+        const isMobile = window.innerWidth <= 768
+        if (isMobile) {
+          // On mobile, set the overlay to 75% of viewport size
+          enlargedOverlay.style.width = '75vw'
+          enlargedOverlay.style.height = '75vh'
+          enlargedOverlay.style.left = '12.5vw'
+          enlargedOverlay.style.top = '12.5vh'
+          // Remove backdrop on mobile
+          enlargedOverlay.style.background = 'transparent'
+          enlargedOverlay.style.backdropFilter = 'none'
+          enlargedOverlay.style.boxShadow = 'none'
         } else {
-          enlargedOverlay.style.left = `${frameR.left - mainR.left}px`
-          enlargedOverlay.style.top = `${frameR.top - mainR.top}px`
-          enlargedOverlay.style.width = `${frameR.width}px`
-          enlargedOverlay.style.height = `${frameR.height}px`
+          // Restore desktop styles
+          enlargedOverlay.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)'
+          enlargedOverlay.style.backdropFilter = 'blur(20px)'
+          enlargedOverlay.style.boxShadow = '0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1)'
+          
+          const hasCustomSize = openedImageWidth && openedImageHeight
+          if (hasCustomSize) {
+            const tempDiv = document.createElement("div")
+            tempDiv.style.cssText = `position: absolute; width: ${openedImageWidth}; height: ${openedImageHeight}; visibility: hidden;`
+            document.body.appendChild(tempDiv)
+            const tempRect = tempDiv.getBoundingClientRect()
+            document.body.removeChild(tempDiv)
+
+            const centeredLeft = frameR.left - mainR.left + (frameR.width - tempRect.width) / 2
+            const centeredTop = frameR.top - mainR.top + (frameR.height - tempRect.height) / 2
+
+            enlargedOverlay.style.left = `${centeredLeft}px`
+            enlargedOverlay.style.top = `${centeredTop}px`
+          } else {
+            enlargedOverlay.style.left = `${frameR.left - mainR.left}px`
+            enlargedOverlay.style.top = `${frameR.top - mainR.top}px`
+            enlargedOverlay.style.width = `${frameR.width}px`
+            enlargedOverlay.style.height = `${frameR.height}px`
+          }
         }
       }
     })
@@ -547,22 +674,13 @@ export default function DomeGallery({
 
       const animatingOverlay = document.createElement("div")
       animatingOverlay.className = "enlarge-closing"
-      animatingOverlay.style.cssText = `
-        position: absolute;
-        left: ${overlayRelativeToRoot.left}px;
-        top: ${overlayRelativeToRoot.top}px;
-        width: ${overlayRelativeToRoot.width}px;
-        height: ${overlayRelativeToRoot.height}px;
-        z-index: 9999;
-        border-radius: ${openedImageBorderRadius};
-        overflow: hidden;
-        box-shadow: 0 10px 30px rgba(0,0,0,.35);
-        transition: all ${enlargeTransitionMs}ms ease-out;
-        pointer-events: none;
-        margin: 0;
-        transform: none;
-        filter: ${grayscale ? "grayscale(1)" : "none"};
-      `
+      // Check if we're on mobile for proper styling
+      const isMobile = window.innerWidth <= 768
+      const mobileStyles = isMobile 
+        ? `position: absolute; left: ${overlayRelativeToRoot.left}px; top: ${overlayRelativeToRoot.top}px; width: ${overlayRelativeToRoot.width}px; height: ${overlayRelativeToRoot.height}px; z-index: 9999; border-radius: ${openedImageBorderRadius}; overflow: hidden; transition: all ${enlargeTransitionMs}ms ease-out; pointer-events: none; margin: 0; transform: none;`
+        : `position: absolute; left: ${overlayRelativeToRoot.left}px; top: ${overlayRelativeToRoot.top}px; width: ${overlayRelativeToRoot.width}px; height: ${overlayRelativeToRoot.height}px; z-index: 9999; border-radius: ${openedImageBorderRadius}; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: all ${enlargeTransitionMs}ms ease-out; pointer-events: none; margin: 0; transform: none; filter: ${grayscale ? "grayscale(1)" : "none"};`
+        
+        animatingOverlay.style.cssText = mobileStyles
 
       const originalImg = overlay.querySelector("img")
       if (originalImg) {
@@ -604,7 +722,7 @@ export default function DomeGallery({
 
           requestAnimationFrame(() => {
             parent.style.transition = ""
-            el.style.transition = "opacity 300ms ease-out"
+            el.style.transition = "none"
 
             requestAnimationFrame(() => {
               el.style.opacity = "1"
@@ -676,28 +794,78 @@ export default function DomeGallery({
     ;(el.style as any).zIndex = 0
     const overlay = document.createElement("div")
     overlay.className = "enlarge"
-    overlay.style.cssText = `position:absolute; left:${frameR.left - mainR.left}px; top:${frameR.top - mainR.top}px; width:${frameR.width}px; height:${frameR.height}px; opacity:0; z-index:30; will-change:transform,opacity; transform-origin:top left; transition:transform ${enlargeTransitionMs}ms ease, opacity ${enlargeTransitionMs}ms ease; border-radius:${openedImageBorderRadius}; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35);`
+    
+    // Check if we're on mobile to set the appropriate size
+    const isMobile = window.innerWidth <= 768
+    const overlayWidth = isMobile ? '75vw' : `${frameR.width}px`
+    const overlayHeight = isMobile ? '75vh' : `${frameR.height}px`
+    
+    // Calculate position to center the overlay
+    let overlayLeft, overlayTop
+    if (isMobile) {
+      overlayLeft = `${(window.innerWidth - (window.innerWidth * 0.75)) / 2}px`
+      overlayTop = `${(window.innerHeight - (window.innerHeight * 0.75)) / 2}px`
+    } else {
+      overlayLeft = `${frameR.left - mainR.left}px`
+      overlayTop = `${frameR.top - mainR.top}px`
+    }
+    
+    // Update overlay styling - remove backdrop on mobile
+    const overlayStyles = isMobile
+      ? `position:absolute; left:${overlayLeft}; top:${overlayTop}; width:${overlayWidth}; height:${overlayHeight}; opacity:0; z-index:30; will-change:transform,opacity; transform-origin:top left; transition:transform ${enlargeTransitionMs}ms cubic-bezier(0.4, 0, 0.2, 1), opacity ${enlargeTransitionMs}ms ease; border-radius:${openedImageBorderRadius}; overflow:visible; display:flex; align-items:center; justify-content:center;`
+      : `position:absolute; left:${overlayLeft}; top:${overlayTop}; width:${overlayWidth}; height:${overlayHeight}; opacity:0; z-index:30; will-change:transform,opacity; transform-origin:top left; transition:transform ${enlargeTransitionMs}ms cubic-bezier(0.4, 0, 0.2, 1), opacity ${enlargeTransitionMs}ms ease; border-radius:${openedImageBorderRadius}; overflow:visible; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; backdrop-filter:blur(20px); background:linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);`
+    
+    overlay.style.cssText = overlayStyles
     const rawSrc = parent.dataset.src || (el.querySelector("img") as HTMLImageElement)?.src || ""
     const rawAlt = parent.dataset.alt || (el.querySelector("img") as HTMLImageElement)?.alt || ""
     const rawWebsite = parent.dataset.website || ""
-    const rawSourceCode = parent.dataset.sourceCode || ""
 
     const img = document.createElement("img")
     img.src = rawSrc
     img.alt = rawAlt
-    img.style.cssText = `width:100%; height:100%; object-fit:cover; filter:${grayscale ? "grayscale(1)" : "none"};`
+    
+    // Apply image styling based on device
+    const imgStyles = isMobile 
+      ? `max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; filter:${grayscale ? "grayscale(1)" : "none"}; border-radius:${openedImageBorderRadius}; transition:transform 0.3s ease; will-change:transform;`
+      : `max-width:100%; height:100%; width:auto; height:auto; object-fit:contain; filter:${grayscale ? "grayscale(1)" : "none"}; border-radius:${openedImageBorderRadius}; transition:transform 0.3s ease; will-change:transform;`
+    
+    img.style.cssText = imgStyles
+    
+    // Add hover effect for desktop
+    img.addEventListener('mouseenter', () => {
+      img.style.transform = 'scale(1)'
+    })
+    img.addEventListener('mouseleave', () => {
+      img.style.transform = 'scale(1)'
+    })
+    
     overlay.appendChild(img)
 
-    // Add project buttons if links are available
-    if (rawWebsite || rawSourceCode) {
-      const buttons = createProjectButtons(rawWebsite, rawSourceCode)
-      overlay.appendChild(buttons)
-    }
     viewerRef.current!.appendChild(overlay)
-    const tx0 = tileR.left - frameR.left
-    const ty0 = tileR.top - frameR.top
-    const sx0 = tileR.width / frameR.width
-    const sy0 = tileR.height / frameR.height
+    
+    // Calculate initial transform based on device type
+    // isMobile is already declared above
+    let tx0, ty0, sx0, sy0
+    
+    if (isMobile) {
+      // On mobile, calculate transform from tile to 75% viewport size
+      const targetWidth = window.innerWidth * 0.75
+      const targetHeight = window.innerHeight * 0.75
+      const targetLeft = window.innerWidth * 0.125
+      const targetTop = window.innerHeight * 0.125
+      
+      tx0 = tileR.left - targetLeft
+      ty0 = tileR.top - targetTop
+      sx0 = tileR.width / targetWidth
+      sy0 = tileR.height / targetHeight
+    } else {
+      // On desktop, use original frame dimensions
+      tx0 = tileR.left - frameR.left
+      ty0 = tileR.top - frameR.top
+      sx0 = tileR.width / frameR.width
+      sy0 = tileR.height / frameR.height
+    }
+    
     overlay.style.transform = `translate(${tx0}px, ${ty0}px) scale(${sx0}, ${sy0})`
     requestAnimationFrame(() => {
       overlay.style.opacity = "1"
@@ -711,22 +879,49 @@ export default function DomeGallery({
         overlay.removeEventListener("transitionend", onFirstEnd)
         const prevTransition = overlay.style.transition
         overlay.style.transition = "none"
-        const tempWidth = openedImageWidth || `${frameR.width}px`
-        const tempHeight = openedImageHeight || `${frameR.height}px`
+        
+        // Handle mobile sizing
+        const isMobile = window.innerWidth <= 768
+        const tempWidth = isMobile 
+          ? '75vw' 
+          : (openedImageWidth || `${frameR.width}px`)
+        const tempHeight = isMobile 
+          ? '75vh' 
+          : (openedImageHeight || `${frameR.height}px`)
+          
         overlay.style.width = tempWidth
         overlay.style.height = tempHeight
         const newRect = overlay.getBoundingClientRect()
-        overlay.style.width = frameR.width + "px"
-        overlay.style.height = frameR.height + "px"
+        
+        // Reset to frame dimensions for transition
+        overlay.style.width = isMobile ? '75vw' : `${frameR.width}px`
+        overlay.style.height = isMobile ? '75vh' : `${frameR.height}px`
         void overlay.offsetWidth
+        
         overlay.style.transition = `left ${enlargeTransitionMs}ms ease, top ${enlargeTransitionMs}ms ease, width ${enlargeTransitionMs}ms ease, height ${enlargeTransitionMs}ms ease`
-        const centeredLeft = frameR.left - mainR.left + (frameR.width - newRect.width) / 2
-        const centeredTop = frameR.top - mainR.top + (frameR.height - newRect.height) / 2
+        
+        let centeredLeft, centeredTop
+        if (isMobile) {
+          // Center the 75% viewport sized overlay
+          centeredLeft = `${(window.innerWidth - (window.innerWidth * 0.75)) / 2}px`
+          centeredTop = `${(window.innerHeight - (window.innerHeight * 0.75)) / 2}px`
+        } else {
+          centeredLeft = frameR.left - mainR.left + (frameR.width - newRect.width) / 2 + "px"
+          centeredTop = frameR.top - mainR.top + (frameR.height - newRect.height) / 2 + "px"
+        }
+        
         requestAnimationFrame(() => {
-          overlay.style.left = `${centeredLeft}px`
-          overlay.style.top = `${centeredTop}px`
+          overlay.style.left = centeredLeft
+          overlay.style.top = centeredTop
           overlay.style.width = tempWidth
           overlay.style.height = tempHeight
+          
+          // Maintain mobile styling
+          if (isMobile) {
+            overlay.style.background = 'transparent'
+            overlay.style.backdropFilter = 'none'
+            overlay.style.boxShadow = 'none'
+          }
         })
         const cleanupSecond = () => {
           overlay.removeEventListener("transitionend", cleanupSecond)
@@ -737,6 +932,12 @@ export default function DomeGallery({
         })
       }
       overlay.addEventListener("transitionend", onFirstEnd)
+    }
+
+    // Add project buttons if links are available
+    if (rawWebsite ) {
+      const buttons = createProjectButtons(rawWebsite)
+      overlay.appendChild(buttons)
     }
   }
 
@@ -800,6 +1001,18 @@ export default function DomeGallery({
     @media (max-aspect-ratio: 1/1) {
       .viewer-frame { height: auto !important; width: 100% !important; }
     }
+    
+    @media (max-width: 768px) {
+    .enlarge {
+        width: 75vw !important;
+        height: 75vh !important;
+        left: 8.5vw !important;
+        top: -1.5vh !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+      }
+    }
   `
 
   return (
@@ -836,7 +1049,6 @@ export default function DomeGallery({
                   data-src={it.src}
                   data-alt={it.alt}
                   data-website={it.website || ""}
-                  data-source-code={it.sourceCode || ""}
                   data-offset-x={it.x}
                   data-offset-y={it.y}
                   data-size-x={it.sizeX}
@@ -877,7 +1089,7 @@ export default function DomeGallery({
                       src={it.src}
                       draggable={false}
                       alt={it.alt}
-                      className="w-full h-full object-cover pointer-events-none"
+                      className={`w-full h-full pointer-events-none ${it.alt === "Scooby Doo App" ? "" : "object-cover"}`}
                       style={{
                         backfaceVisibility: "hidden",
                         filter: `var(--image-filter, ${grayscale ? "grayscale(1)" : "none"})`,
@@ -904,7 +1116,7 @@ export default function DomeGallery({
             />
             <div
               ref={frameRef}
-              className="viewer-frame h-full aspect-square flex"
+              className="viewer-frame    h-full aspect-square flex"
               style={{
                 borderRadius: `var(--enlarge-radius, ${openedImageBorderRadius})`,
               }}
