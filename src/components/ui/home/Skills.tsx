@@ -5,16 +5,12 @@ import {
   SiAdobeindesign,
   SiAdobelightroom,
   SiAdobephotoshop,
-  SiAdobepremierepro,
   SiBehance,
-  SiCanva,
-  SiCoreldraw,
   SiDribbble,
   SiFigma,
 
   SiNotion,
   SiSketch,
-  SiSlack,
   SiTrello,
 } from "react-icons/si"
 
