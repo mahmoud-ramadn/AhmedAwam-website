@@ -5,16 +5,12 @@ import {
   SiAdobeindesign,
   SiAdobelightroom,
   SiAdobephotoshop,
-  SiAdobepremierepro,
   SiBehance,
-  SiCanva,
-  SiCoreldraw,
   SiDribbble,
   SiFigma,
 
   SiNotion,
   SiSketch,
-  SiSlack,
   SiTrello,
 } from "react-icons/si"
 
@@ -38,19 +34,11 @@ const techLogos = [
     title: "InDesign",
     href: "https://www.adobe.com/products/indesign.html",
   },
-
-
-  {
-    node: <SiAdobepremierepro className="text-[#9999FF]" />,
-    title: "Premiere Pro",
-    href: "https://www.adobe.com/products/premiere.html",
-  },
   {
     node: <SiAdobelightroom className="text-[#31A8FF]" />,
     title: "Lightroom",
     href: "https://www.adobe.com/products/photoshop-lightroom.html",
   },
-
   {
     node: <SiFigma className="text-[#F24E1E]" />,
     title: "Figma",
@@ -60,20 +48,6 @@ const techLogos = [
     node: <SiSketch className="text-[#F7B500]" />,
     title: "Sketch",
     href: "https://www.sketch.com",
-  },
-
-
-
-  {
-    node: <SiCanva className="text-[#00C4CC]" />,
-    title: "Canva",
-    href: "https://www.canva.com",
-  },
-
-  {
-    node: <SiCoreldraw className="text-[#00A900]" />,
-    title: "CorelDRAW",
-    href: "https://www.coreldraw.com",
   },
   {
     node: <SiBehance className="text-[#1769FF]" />,
@@ -85,7 +59,6 @@ const techLogos = [
     title: "Dribbble",
     href: "https://dribbble.com",
   },
-
   {
     node: <SiNotion className="text-white" />,
     title: "Notion",
@@ -95,11 +68,6 @@ const techLogos = [
     node: <SiTrello className="text-[#0052CC]" />,
     title: "Trello",
     href: "https://trello.com",
-  },
-  {
-    node: <SiSlack className="text-[#4A154B]" />,
-    title: "Slack",
-    href: "https://slack.com",
   },
 ]
 

@@ -82,6 +82,7 @@ const contactFormSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactFormSchema>
 
+ const skills = ["Branding", "Logo Design", "UI/UX", "Illustration", "Print Design", "Retouching","Social Media"];
 const contactInfo: ContactInfo[] = [
   {
     label: "Email",
@@ -154,7 +155,6 @@ export default function EnhancedContactUI() {
   return (
     <div id="contact" className="min-h-screen  text-white relative overflow-hidden">
       {/* Background Effects */}
-
       <div className="relative z-10 px-3 sm:px-4 md:px-6 lg:px-8 py-6 sm:py-8 md:py-12 lg:py-16">
         <UITitle title="Get In" href="Touch" />
 
@@ -468,8 +468,8 @@ export default function EnhancedContactUI() {
                       </p>
 
                       <div className="flex flex-wrap gap-3 mb-6">
-                        {["Branding", "Logo Design", "UI/UX", "Illustration", "Print Design", "Motion Graphics"].map(
-                          (skill, index) => (
+                        {skills.map(
+                          (skill: string, index: number) => (
                             <span
                               key={skill}
                               className="px-4 py-2 text-xs font-semibold bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-300 rounded-full border border-purple-500/30 hover:border-purple-400/50 hover:bg-purple-500/30 transition-all duration-300 cursor-default"
